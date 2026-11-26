@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis tareas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stage">
+<div class="inner">
+
+  <nav>
+    <a class="logo" href="#top"><i></i>Mis tareas</a>
+    <div class="pill">
+      <a href="#tareas" class="on">Tareas</a>
+      <a href="#progreso">Progreso</a>
+    </div>
+    <div class="nav-r">
+      <span id="navCount">0 pendientes</span>
+      <button class="btn-white" type="button" id="focusNew">Nueva tarea</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Organiza tu día, <em>sin perder</em> nada.</h1>
+    <p class="lead">Escribe, marca y edita tus tareas. Todo queda guardado para cuando vuelvas.</p>
+    <form id="form" autocomplete="off">
+      <input id="nueva" type="text" placeholder="¿Qué tienes que hacer hoy?" maxlength="200" aria-label="Nueva tarea" required>
+      <button class="btn-blue" type="submit">Agregar</button>
+    </form>
+    <p class="hint">Pulsa Enter para agregar</p>
+  </header>
+
+  <section class="board" id="tareas">
+    <aside class="side l" id="progreso">
+      <span class="tag">Tu progreso</span>
+      <div class="mini white">
+        <h3>Avance del día</h3>
+        <div class="big"><span id="hechasN">0</span><small>/<span id="totalN">0</span></small></div>
+        <p id="pctTxt">Aún no hay tareas</p>
+        <div class="meter"><b id="pctBar"></b></div>
+        <button class="link" type="button" id="limpiar">Borrar completadas <span aria-hidden="true">›</span></button>
+      </div>
+    </aside>
+
+    <article class="main">
+      <div class="head">
+        <h2>Tareas <span id="contador">0 pendientes</span></h2>
+        <div class="seg" role="group" aria-label="Filtrar tareas">
+          <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-f="pendientes" aria-pressed="false">Pendientes</button>
+          <button type="button" data-f="hechas" aria-pressed="false">Hechas</button>
+        </div>
+      </div>
+      <ul id="lista"></ul>
+      <div class="empty" id="vacio" hidden><b>Todo despejado</b>No hay tareas en esta vista. Escribe una arriba para empezar.</div>
+      <div class="foot">
+        <span>Doble clic sobre una tarea para editarla</span>
+        <span id="ultimo">Sin cambios todavía</span>
+      </div>
+    </article>
+
+    <aside class="side r">
+      <span class="tag">Siguiente paso</span>
+      <div class="mini photo">
+        <h3>Lo próximo</h3>
+        <div class="orb" aria-hidden="true"></div>
+        <p class="next" id="next">Nada pendiente. ¡Buen trabajo!</p>
+        <button class="link light" type="button" id="hecho" hidden>Marcar como hecha <span aria-hidden="true">›</span></button>
+      </div>
+    </aside>
+  </section>
+
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
